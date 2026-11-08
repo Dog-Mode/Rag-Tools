@@ -15,3 +15,5 @@ evaluation/
 .python-version.local
 handoff_claude_code/verification/
 _backups/
+
+build/
