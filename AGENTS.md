@@ -40,5 +40,6 @@ explicit experiment adaptations. See `docs/migration.md` and `docs/continuation_
 contains preserved historical results and new uniquely identified runs. Both are ignored
 generated directories and are excluded from commits. Never regenerate gold labels to
 improve metrics. SQLite is local simulation only. No runtime access to another service DB.
-Local `.env` must be loaded explicitly and never committed. The original Rag-Test and
-the backup of the previous Rag-Tools implementation remain available in the parent workspace.
+Local `.env` must be loaded explicitly and never committed. The original Rag-Test workspace
+and the backup of the previous Rag-Tools implementation are retained locally under
+`artifacts/archived-rag-test/`; the retired workspace no longer lives under `services/Rag-Test`.

@@ -28,17 +28,26 @@ regras do repositório sobre dados gerados. O commit contém código, contratos,
 testes, configurações com placeholders e relatórios Markdown.
 
 Um clone novo precisa receber o mesmo snapshot antes dos testes e benchmarks.
-No workspace original, se essas pastas ainda não existirem no novo clone:
+No workspace original, o snapshot foi preservado em
+`artifacts/archived-rag-test/retired-workspace/cadastro_rag_mvp/`. Um clone novo deve
+receber essa cópia do operador. Se `data/` e `artifacts/` ainda não existirem no clone:
 
 ```powershell
-Copy-Item -LiteralPath ../Rag-Test/cadastro_rag_mvp/data -Destination . -Recurse
-Copy-Item -LiteralPath ../Rag-Test/cadastro_rag_mvp/artifacts -Destination . -Recurse
+$snapshotRoot = '<pasta-do-snapshot-preservado>'
+Copy-Item -LiteralPath (Join-Path $snapshotRoot 'data') -Destination . -Recurse
+Copy-Item -LiteralPath (Join-Path $snapshotRoot 'artifacts') -Destination . -Recurse
 ```
 
 Não substitua um snapshot já existente nem gere gabaritos para melhorar resultados.
-O Rag-Test original permanece intacto, exceto pela proteção de `_backups/` no Git.
+O diretório `services/Rag-Test` foi retirado do workspace ativo após conferir 315
+arquivos de dados/históricos idênticos. A revisão automática bloqueou a exclusão
+recursiva; a pasta foi movida de forma reversível para
+`artifacts/archived-rag-test/retired-workspace/`, ignorada pelo Git. Antes disso,
+87 arquivos de código/contratos foram arquivados e conferidos em `original-source.tar.gz`.
 A implementação anterior do Rag-Tools foi preservada e conferida por hash em
-`../Rag-Test/_backups/Rag-Tools-before-migration-20261107-223731/`.
+`artifacts/archived-rag-test/previous-rag-tools/Rag-Tools-before-migration-20261107-223731/`.
+A chave permanece no `.env` ativo do Rag-Tools; o `.env` da pasta arquivada foi
+substituído por um aviso sem credenciais, após confirmar igualdade das duas cópias.
 Arquivos de Excel e SQLite abertos por outros processos foram mantidos no lugar;
 os XLSX e bancos legíveis também têm cópia no backup. Dois arquivos temporários
 `~$` do Excel não puderam ser copiados e permanecem intactos no diretório original.
