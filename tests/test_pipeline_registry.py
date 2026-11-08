@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -91,6 +92,21 @@ class PipelineRegistryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Somente PROPOR_CADASTRO"):
                 registry.commit(req, decision)
             self.assertEqual(registry.materials(), [])
+
+    def test_rollback_logs_exception_type_without_private_message(self):
+        request = self.request("13MM", "LOG-REDACTION")
+        decision = self.pipe.process(request)
+        with tempfile.TemporaryDirectory() as folder:
+            registry = Registry(Path(folder) / "test.sqlite", self.catalog)
+            operations = (lambda: registry.seed([self.base]),
+                          lambda: registry.commit(request, decision))
+            for operation in operations:
+                with self.assertLogs("cadastro_rag.registry", level="WARNING") as captured:
+                    with patch("cadastro_rag.registry.get_class", side_effect=RuntimeError("PRIVATE_MESSAGE_SENTINEL")):
+                        with self.assertRaises(RuntimeError):
+                            operation()
+                self.assertIn("RuntimeError", " ".join(captured.output))
+                self.assertNotIn("PRIVATE_MESSAGE_SENTINEL", " ".join(captured.output))
 
 
 if __name__ == "__main__":

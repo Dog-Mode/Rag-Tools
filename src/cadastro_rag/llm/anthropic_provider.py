@@ -58,6 +58,7 @@ class AnthropicProvider:
         try:
             meta["sdk_version"] = importlib.metadata.version("anthropic")
         except importlib.metadata.PackageNotFoundError:
+            logger.debug("Anthropic package metadata unavailable for injected client")
             meta["sdk_version"] = "not_installed_mock"
         try:
             with self._slots:

@@ -7,12 +7,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import unicodedata
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[2]
 NCM_SCOPE = "SNAPSHOT_PDM; VIGENCIA_OFICIAL_NAO_VERIFICADA"
@@ -114,6 +117,7 @@ def _decimal(text: str) -> Decimal | None:
     try:
         return Decimal(text.strip().replace(",", "."))
     except InvalidOperation:
+        logger.debug("Decimal normalization rejected an invalid value")
         return None
 
 

@@ -4,12 +4,15 @@ from __future__ import annotations
 import hashlib
 from contextlib import closing
 import json
+import logging
 import sqlite3
 import uuid
 from pathlib import Path
 
 from .extraction import allowed_input
 from .pdm import get_class, identity_key, validate_item
+
+logger = logging.getLogger(__name__)
 
 
 class Registry:
@@ -49,8 +52,9 @@ class Registry:
                     db.execute("INSERT INTO materiais VALUES (?,?,?,?)",
                                (item["codigo_material"], key, item["status"], json.dumps(item, ensure_ascii=False)))
                 db.commit()
-            except Exception:
+            except Exception as exc:
                 db.rollback()
+                logger.warning("Registry seed rolled back: type=%s", type(exc).__name__)
                 raise
 
     def commit(self, request: dict, decision: dict) -> dict:
@@ -99,8 +103,9 @@ class Registry:
                 db.execute("INSERT INTO pedidos VALUES (?,?,?)", (request_id, digest, json.dumps(result, ensure_ascii=False)))
                 db.commit()
                 return result
-            except Exception:
+            except Exception as exc:
                 db.rollback()
+                logger.warning("Registry commit rolled back: type=%s", type(exc).__name__)
                 raise
 
     def materials(self) -> list[dict]:

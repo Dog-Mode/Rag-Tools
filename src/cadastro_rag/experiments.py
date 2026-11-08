@@ -5,6 +5,7 @@ import copy
 import hashlib
 import importlib.metadata
 import json
+import logging
 import platform
 from pathlib import Path
 import subprocess
@@ -12,6 +13,8 @@ from threading import Event, Thread
 from datetime import datetime, timezone
 
 from .embeddings import EmbeddingProvider
+
+logger = logging.getLogger(__name__)
 
 DATASET_FILENAMES = frozenset({
     "coverage.json", "example_new_request.json", "example_request.json", "expected.jsonl",
@@ -107,6 +110,7 @@ def manifest(data_dir: Path, resolved: dict, run_id: str) -> dict:
         try:
             versions[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
+            logger.debug("Optional package metadata unavailable: package=%s", package)
             versions[package] = None
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
     sources = Path(__file__).resolve().parent

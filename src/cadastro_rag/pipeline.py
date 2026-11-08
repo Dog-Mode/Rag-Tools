@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
 import re
 from typing import Any
 
@@ -11,6 +12,8 @@ from .extraction import (HTTPJSONModel, allowed_input, class_list, extract_llm,
 from .pdm import (applicable, format_description, get_class, identity_key, normalize_text,
                   normalize_value, pdm_documents, resolve_ncm, validate_item)
 from .retrieval import Retriever
+
+logger = logging.getLogger(__name__)
 
 
 def material_documents(materials: list[dict]) -> list[dict]:
@@ -113,6 +116,7 @@ class Pipeline:
                 classification, extracted, metadata = interpret(self.llm, self.catalog, req, pdm_hits, classification, system=self.llm_system)
                 result["llm_execution"] = metadata
             except LLMExecutionError as exc:
+                logger.warning("Interpretation stopped without a decision: type=%s", type(exc).__name__)
                 result["llm_execution"] = exc.metadata
                 return finish("ERRO_EXECUCAO", "Falha de interpretacao; nenhuma decisao de cadastro produzida.")
         if self.extractor == "llm" and classification["state"] == "insufficient":

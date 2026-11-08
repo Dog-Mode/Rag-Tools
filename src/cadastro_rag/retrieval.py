@@ -16,6 +16,7 @@ from copy import deepcopy
 import hashlib
 import importlib
 import json
+import logging
 import math
 from numbers import Integral
 import os
@@ -28,6 +29,8 @@ from urllib import parse as urllib_parse
 from urllib import request as urllib_request
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 class BackendUnavailableError(RuntimeError):
@@ -62,6 +65,7 @@ def _unit_rows(values: Any, rows: int, dimensions: int | None = None) -> np.ndar
     try:
         matrix = np.asarray(values, dtype=np.float64)
     except (TypeError, ValueError) as exc:
+        logger.warning("Embedding matrix rejected: type=%s", type(exc).__name__)
         raise EmbeddingResponseError("Embeddings devem ser matrizes numéricas.") from exc
     if matrix.ndim != 2 or matrix.shape[0] != rows:
         raise EmbeddingResponseError("Quantidade/formato de embeddings não corresponde às entradas.")
@@ -90,6 +94,7 @@ class _LSABackend:
             from sklearn.feature_extraction.text import TfidfVectorizer
             import sklearn
         except ImportError as exc:
+            logger.warning("LSA dependency unavailable: type=%s", type(exc).__name__)
             raise BackendUnavailableError("O backend lsa exige scikit-learn instalado.") from exc
         self.version = sklearn.__version__
         self.requested_dimensions = dimensions
@@ -168,6 +173,7 @@ class _SentenceTransformerBackend:
         try:
             module = importlib.import_module("sentence_transformers")
         except ImportError as exc:
+            logger.warning("Neural dependency unavailable: type=%s", type(exc).__name__)
             raise BackendUnavailableError(
                 "O backend sentence_transformers exige sentence-transformers e suas dependências. "
                 "Instale-as e disponibilize o modelo; nenhum fallback foi executado."
@@ -187,6 +193,7 @@ class _SentenceTransformerBackend:
                 trust_remote_code=False,
             )
         except Exception as exc:
+            logger.warning("Neural model load failed: type=%s", type(exc).__name__)
             raise BackendUnavailableError(
                 f"Não foi possível carregar o modelo solicitado ({type(exc).__name__}). "
                 "Verifique o caminho/cache e local_files_only; nenhum fallback foi executado."
@@ -210,6 +217,7 @@ class _SentenceTransformerBackend:
                 normalize_embeddings=False,
             )
         except Exception as exc:
+            logger.warning("Embedding inference failed: type=%s", type(exc).__name__)
             raise BackendUnavailableError(
                 f"O modelo solicitado falhou ao gerar embeddings ({type(exc).__name__}); sem fallback."
             ) from None
@@ -297,10 +305,13 @@ class _OpenAICompatibleBackend:
                 result = json.loads(response.read().decode("utf-8"))
         except urllib_error.HTTPError as exc:
             # Não expor corpo de resposta, headers ou credenciais em logs.
+            logger.warning("Embedding endpoint failed: status=%s", exc.code)
             raise BackendUnavailableError(f"Endpoint de embeddings devolveu HTTP {exc.code}; sem fallback.") from None
-        except (urllib_error.URLError, TimeoutError, OSError):
+        except (urllib_error.URLError, TimeoutError, OSError) as exc:
+            logger.warning("Embedding transport failed: type=%s", type(exc).__name__)
             raise BackendUnavailableError("Endpoint de embeddings indisponível ou com timeout; sem fallback.") from None
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            logger.warning("Embedding response rejected: type=%s", type(exc).__name__)
             raise EmbeddingResponseError("Endpoint não devolveu JSON válido.") from exc
         if not isinstance(result, dict) or not isinstance(result.get("data"), list):
             raise EmbeddingResponseError("Resposta de embeddings sem data válido.")

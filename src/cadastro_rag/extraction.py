@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import difflib
 import json
+import logging
 import os
 import re
 import urllib.error
@@ -15,6 +16,8 @@ from typing import Any
 
 from .evidence import original_span, uncertain_language
 from .pdm import applicable, normalize_text, normalize_value
+
+logger = logging.getLogger(__name__)
 
 
 CLASS_ALIASES = {
@@ -346,6 +349,7 @@ class HTTPJSONModel:
             with urllib.request.urlopen(req, timeout=self.timeout) as response:
                 result = json.load(response)
         except urllib.error.HTTPError as error:
+            logger.warning("Generic LLM endpoint failed: status=%s", error.code)
             raise RuntimeError(f"Endpoint LLM retornou HTTP {error.code}; nenhuma decisao produzida.") from None
         content = result["choices"][0]["message"]["content"]
         parsed = json.loads(content)
