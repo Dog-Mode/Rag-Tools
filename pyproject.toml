@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadastro-rag-mvp"
+version = "0.1.0"
+description = "Pipeline experimental de cadastro com PDM, dados sinteticos e busca comparavel"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3", "scipy>=1.13,<2", "scikit-learn>=1.5,<2", "jsonschema>=4,<5", "psutil>=5,<8", "python-dotenv>=1,<2"]
+
+[project.optional-dependencies]
+neural = ["sentence-transformers>=3,<6"]
+claude = ["anthropic>=2.6,<3"]
+
+[project.scripts]
+cadastro-rag = "cadastro_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"cadastro_rag.llm" = ["*.json"]

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+.env.*
+!.env.example
+artifacts/model-cache/
+artifacts/
+data/
+Data/
+evaluation/
+*.sqlite*
+*.log
+*.pyc
+.python-version.local
+handoff_claude_code/verification/
+_backups/

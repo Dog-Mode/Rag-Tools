@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="Pipeline local" id="pipeline-local">
+    <mxGraphModel grid="1" gridSize="20" page="1" pageWidth="1400" pageHeight="900">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="input" value="Pedido e fontes originais" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="guard" value="Classificacao contextual e multi-item" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="280" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="interpret" value="Regras ou Claude nativo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="520" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="verify" value="Verificar fonte e associacao" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="760" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="search" value="Buscar candidatos" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1000" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="decide" value="Identidade e decisao em Python" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="1000" y="360" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="review" value="Revisao; simulacao separada" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="1000" y="520" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="error" value="Erro sem proposta" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="520" y="360" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="provider" value="Provider compartilhado + cache por configuracao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="520" y="40" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="pdm" value="Indice PDM" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="280" y="40" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="materials" value="Indices materiais + fixtures" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="1000" y="40" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="e-input-guard" edge="1" parent="1" source="input" target="guard" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-guard-interpret" edge="1" parent="1" source="guard" target="interpret" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-interpret-verify" edge="1" parent="1" source="interpret" target="verify" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-verify-search" edge="1" parent="1" source="verify" target="search" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-search-decide" edge="1" parent="1" source="search" target="decide" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-decide-review" edge="1" parent="1" source="decide" target="review" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-interpret-error" edge="1" parent="1" source="interpret" target="error" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-provider-pdm" edge="1" parent="1" source="provider" target="pdm" style="edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-provider-materials" edge="1" parent="1" source="provider" target="materials" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-pdm-interpret" edge="1" parent="1" source="pdm" target="interpret" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-materials-search" edge="1" parent="1" source="materials" target="search" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,101 @@
+{
+  "schema_version": "proposal-1",
+  "implementation_status": "CONSUMED_BY_MVP_V2_WITH_DOCUMENTED_SCOPE",
+  "purpose": "Profiles to implement and evaluate; no neural run executed in this handoff.",
+  "semantic_dimensions_note": "Do not confuse embedding_dimensions with the existing LSA dimensions parameter.",
+  "profiles": [
+    {
+      "id": "bge_m3",
+      "enabled_in_initial_matrix": true,
+      "backend": "sentence_transformers",
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "resolve_and_record_immutable_revision_before_run": true,
+      "embedding_dimensions": 1024,
+      "license_as_documented": "MIT",
+      "documented_context_limit_tokens": 8192,
+      "device": "auto",
+      "batch_size_initial": 16,
+      "precision": "float32",
+      "normalize_l2": true,
+      "trust_remote_code": false,
+      "download_policy": "explicit_model_only_then_reuse_cache",
+      "query_prompt_policy": "explicit_once",
+      "query_prefix_by_corpus": {
+        "pdm": "",
+        "materials": ""
+      },
+      "document_prompt_override": "",
+      "overflow_policy": "detect_and_report_failure_until_common_representation_is_defined",
+      "source": "https://huggingface.co/BAAI/bge-m3"
+    },
+    {
+      "id": "qwen3_06b",
+      "enabled_in_initial_matrix": true,
+      "backend": "sentence_transformers",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "resolve_and_record_immutable_revision_before_run": true,
+      "embedding_dimensions": 1024,
+      "license_as_documented": "Apache-2.0",
+      "documented_context_limit_tokens": 32768,
+      "device": "auto",
+      "batch_size_initial": 16,
+      "precision": "float32",
+      "normalize_l2": true,
+      "trust_remote_code": false,
+      "download_policy": "explicit_model_only_then_reuse_cache",
+      "query_prompt_policy": "explicit_once",
+      "query_prefix_by_corpus": {
+        "pdm": "Instruct: Given a material registration request in Portuguese, retrieve the PDM class specification needed to classify and validate the material.\nQuery: ",
+        "materials": "Instruct: Given a material registration request in Portuguese, retrieve catalog records matching its technical specifications and manufacturer references.\nQuery: "
+      },
+      "document_prompt_override": "",
+      "overflow_policy": "detect_and_report_failure_until_common_representation_is_defined",
+      "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B"
+    },
+    {
+      "id": "e5_large_instruct",
+      "enabled_in_initial_matrix": true,
+      "backend": "sentence_transformers",
+      "model": "intfloat/multilingual-e5-large-instruct",
+      "revision": "274baa43b0e13e37fafa6428dbc7938e62e5c439",
+      "resolve_and_record_immutable_revision_before_run": true,
+      "embedding_dimensions": 1024,
+      "license_as_documented": "MIT",
+      "documented_context_limit_tokens": 512,
+      "device": "auto",
+      "batch_size_initial": 16,
+      "precision": "float32",
+      "normalize_l2": true,
+      "trust_remote_code": false,
+      "download_policy": "explicit_model_only_then_reuse_cache",
+      "query_prompt_policy": "explicit_once",
+      "query_prefix_by_corpus": {
+        "pdm": "Instruct: Given a material registration request in Portuguese, retrieve the PDM class specification needed to classify and validate the material.\nQuery: ",
+        "materials": "Instruct: Given a material registration request in Portuguese, retrieve catalog records matching its technical specifications and manufacturer references.\nQuery: "
+      },
+      "document_prompt_override": "",
+      "overflow_policy": "detect_and_report_failure_until_common_representation_is_defined",
+      "source": "https://huggingface.co/intfloat/multilingual-e5-large-instruct"
+    },
+    {
+      "id": "voyage4_optional",
+      "enabled_in_initial_matrix": false,
+      "backend": "voyage_native_to_implement",
+      "model": "voyage-4",
+      "api_key_env": "VOYAGE_API_KEY",
+      "input_type_by_role": {
+        "query": "query",
+        "document": "document"
+      },
+      "output_dimension": 1024,
+      "output_dtype": "float",
+      "truncation": false,
+      "normalize_l2": true,
+      "source": "https://docs.voyageai.com/docs/embeddings",
+      "note": "Optional separate provider; do not silently route through the existing generic endpoint adapter."
+    }
+  ],
+  "implementation_notes": "See docs/continuity.md; A and historical regression runnable; B/C require reviewed context/finalists."
+}

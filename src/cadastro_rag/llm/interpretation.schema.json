@@ -1,0 +1,259 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "CONFIRMADA",
+        "AMBIGUA",
+        "INSUFICIENTE",
+        "FORA_DA_PDM",
+        "MULTIPLOS_ITENS"
+      ]
+    },
+    "id_pdm": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidatos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id_pdm": {
+            "type": "string"
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/evidence"
+            }
+          },
+          "motivo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id_pdm",
+          "evidencias",
+          "motivo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "itens_detectados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id_item": {
+            "type": "string"
+          },
+          "descricao_original": {
+            "type": "string"
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/evidence"
+            }
+          }
+        },
+        "required": [
+          "id_item",
+          "descricao_original",
+          "evidencias"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "fatos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id_item": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "campo": {
+            "type": "string"
+          },
+          "valor_original": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PRESENTE",
+              "AUSENTE",
+              "AMBIGUO",
+              "CONFLITANTE"
+            ]
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/evidence"
+            }
+          },
+          "regra_derivacao_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id_item",
+          "campo",
+          "valor_original",
+          "status",
+          "evidencias",
+          "regra_derivacao_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "perguntas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "campo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pergunta": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "campo",
+          "pergunta",
+          "motivo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "conflitos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "campo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "evidencias": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/evidence"
+            }
+          }
+        },
+        "required": [
+          "campo",
+          "descricao",
+          "evidencias"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "motivo": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "estado",
+    "id_pdm",
+    "candidatos",
+    "itens_detectados",
+    "fatos",
+    "perguntas",
+    "conflitos",
+    "motivo"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "fonte": {
+          "type": "string",
+          "enum": [
+            "texto",
+            "anexo",
+            "formulario"
+          ]
+        },
+        "caminho_formulario": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "trecho": {
+          "type": "string"
+        },
+        "inicio": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fim": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "associacao": {
+          "type": "string",
+          "enum": [
+            "ROTULO_EXPLICITO",
+            "CONTEXTO",
+            "CONVENCAO_FORNECIDA",
+            "ESTRUTURADO",
+            "INCERTA"
+          ]
+        },
+        "motivo_associacao": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fonte",
+        "caminho_formulario",
+        "trecho",
+        "inicio",
+        "fim",
+        "associacao",
+        "motivo_associacao"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

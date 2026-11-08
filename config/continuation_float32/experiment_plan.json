@@ -1,0 +1,147 @@
+{
+  "schema_version": "proposal-1",
+  "implementation_status": "CONSUMED_BY_MVP_V2_WITH_DOCUMENTED_SCOPE",
+  "baseline_dataset": "synthetic_v1_660_requests",
+  "independent_dataset": "linguagem_ptbr_v2_to_annotate_and_freeze",
+  "output_directory_template": "artifacts/runs/{run_id}",
+  "overwrite_existing_run": false,
+  "retrieval": {
+    "corpora": [
+      "pdm",
+      "materials"
+    ],
+    "ranking_k": 10,
+    "similarity": "exact_cosine",
+    "rrf": {
+      "constant": 60,
+      "candidate_pool_per_source": 50,
+      "weights": {
+        "textual": 1.0,
+        "semantic": 1.0
+      }
+    },
+    "gold_class_filter": false,
+    "identity_resolver_in_retrieval_metric": false,
+    "exclude_blocked_or_obsolete": false
+  },
+  "stages": [
+    {
+      "id": "A_retrieval",
+      "baseline": "bm25",
+      "profiles": [
+        "bge_m3",
+        "qwen3_06b",
+        "e5_large_instruct"
+      ],
+      "modes": [
+        "semantic",
+        "hybrid"
+      ],
+      "llm_enabled": false,
+      "query_rewrite": false,
+      "reranker": false,
+      "report": [
+        "recall_at_1",
+        "recall_at_5",
+        "recall_at_10",
+        "mrr_at_10",
+        "hit_rate",
+        "errors",
+        "truncations",
+        "p50_query_ms",
+        "p95_query_ms",
+        "cold_index_seconds",
+        "observed_peak_memory"
+      ]
+    },
+    {
+      "id": "B_interpretation",
+      "fixed_pdm_context": true,
+      "extractors": [
+        "rules",
+        "anthropic"
+      ],
+      "gold_class_diagnostic_must_be_labeled": true,
+      "report": [
+        "classification",
+        "attribute_precision",
+        "attribute_recall",
+        "unsupported_claims",
+        "field_assignment_errors",
+        "dropped_items",
+        "clarification_quality"
+      ]
+    },
+    {
+      "id": "C_end_to_end",
+      "embedding_selection": "two_finalists_from_development_set",
+      "fixed_llm_and_prompt": true,
+      "identity_guard": true,
+      "report": [
+        "action_and_code",
+        "wrong_reuse_count_and_rate",
+        "wrong_new_proposal_count_and_rate",
+        "necessary_review",
+        "unnecessary_review",
+        "correct_automation_coverage",
+        "tokens",
+        "observed_cost",
+        "p50_ms",
+        "p95_ms"
+      ]
+    }
+  ],
+  "llm": {
+    "provider": "anthropic_native",
+    "model_env": "CLAUDE_MODEL",
+    "key_env": "ANTHROPIC_API_KEY",
+    "schema_file": "schemas/interpretation.schema.json",
+    "max_calls_per_request_initial": 3,
+    "max_output_tokens_initial": 8192,
+    "timeout_seconds_initial": 90,
+    "max_retries_initial": 2,
+    "sampling_parameters": "omit_unless_explicitly_supported",
+    "real_smoke_request_count": 1,
+    "real_pilot_request_count": 20,
+    "no_business_decision_on_provider_failure": true
+  },
+  "data_policy": {
+    "v1_is_regression_not_blind_holdout": true,
+    "group_variants_by_identity_and_origin": true,
+    "stratify": [
+      "class",
+      "scenario",
+      "status"
+    ],
+    "review_required_for_new_labels": true,
+    "preserve_historical_gold": true
+  },
+  "cache_key_fields": [
+    "model",
+    "resolved_revision",
+    "role",
+    "effective_prompt",
+    "tokenizer_config",
+    "length_policy",
+    "dimension",
+    "precision",
+    "normalization",
+    "text_sha256"
+  ],
+  "manifest_fields": [
+    "run_id",
+    "timestamp",
+    "git_commit_if_available",
+    "dataset_hashes",
+    "pdm_version",
+    "resolved_config",
+    "model_ids_requested_and_returned",
+    "model_revisions",
+    "library_versions",
+    "hardware",
+    "prompt_hashes",
+    "usage",
+    "failures"
+  ],
+  "implementation_notes": "CPU float32 explicitly requested for all models. Original BGE was already observed float32, same corpus, roles, batch1, dimensions and revision. Qwen/E5 restart separately."
+}
